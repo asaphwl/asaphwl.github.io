@@ -237,3 +237,6 @@ footer { border-top: 1px solid var(--line); padding-block: 36px 48px; color: var
 @media (max-width: 860px) { .cv { grid-template-columns: minmax(0, 1fr); } }
 .group-label { margin-top: 28px; }
 .about .bio { align-content: start; }
+.timeline.compact { border-top-width: 1px; }
+.timeline.compact li { grid-template-columns: 8em minmax(0, 1fr); padding: 9px 0; font-size: 14.5px; }
+.past-note { margin-top: 16px; color: var(--muted); font-size: 15px; }
