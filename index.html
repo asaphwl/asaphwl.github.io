@@ -17,11 +17,32 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fraunces:ital,wght@1,600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cinema.css">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="awl-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".55" stop-color="#EDC25A"/><stop offset="1" stop-color="#C9962E"/></linearGradient><linearGradient id="awl-core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF3CC" stop-opacity=".8"/><stop offset="1" stop-color="#FFF3CC" stop-opacity="0"/></linearGradient><radialGradient id="awl-spill"><stop offset="0" stop-color="#F3CB63" stop-opacity=".9"/><stop offset="1" stop-color="#F3CB63" stop-opacity="0"/></radialGradient><filter id="awl-halo" x="-60%" y="-40%" width="220%" height="180%"><feGaussianBlur stdDeviation="5"/></filter><filter id="awl-raylight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <symbol id="awl-mark" viewBox="-6 -8 212 234"><g fill="none" stroke="#C9962E" stroke-width="11.25" stroke-linecap="round" filter="url(#awl-raylight)"><path d="M100 0V22.5"/><path d="M111.5 26.1L124.4 7.6"/><path d="M88.5 26.1L75.6 7.6"/><path d="M118.75 35.6L140 28"/><path d="M81.25 35.6L60 28"/></g><path d="M100 47.5C116.67 114.17 150 170.83 200 217.5L0 217.5C50 170.83 83.33 114.17 100 47.5Z" fill="var(--tent)" stroke="var(--tent-edge)" stroke-width="2"/><g class="door-glow"><path d="M100 106C108 150 122 188 146 217.5L54 217.5C78 188 92 150 100 106Z" fill="#F7D27A" filter="url(#awl-halo)" opacity=".85"/><ellipse cx="100" cy="217.5" rx="64" ry="7" fill="url(#awl-spill)"/><path d="M100 112.5C106.67 152.5 120 187.5 140 217.5L60 217.5C80 187.5 93.33 152.5 100 112.5Z" fill="url(#awl-light)"/><path d="M100 126C103.5 160 110 190 120 217.5L80 217.5C90 190 96.5 160 100 126Z" fill="url(#awl-core)"/></g></symbol></defs></svg>
+
+<!-- ===== 장면 1 : 첫 화면 인트로 (cinema.js 가 그립니다). 한 번 본 뒤에는 같은 창에서 다시 나오지 않습니다 ===== -->
+<div class="intro" id="intro" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <div class="intro-words" aria-hidden="true">
+    <p class="iw-en">Asaph Worship Lab</p>
+    <p class="iw-ko">아사프워십랩</p>
+    <p class="iw-slogan">임재에서 세상으로</p>
+  </div>
+  <button class="intro-skip" type="button">건너뛰기</button>
+</div>
+<script>
+(function () {
+  var d = document, el = d.getElementById('intro'), rm = false, seen = false;
+  try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; seen = !!sessionStorage.getItem('awl-intro'); } catch (e) {}
+  if (rm || seen) return;
+  el.hidden = false; d.documentElement.classList.add('intro-on');
+  setTimeout(function () { if (!window.AWLIntro) { el.hidden = true; d.documentElement.classList.remove('intro-on'); } }, 6000);
+})();
+</script>
 
 <!-- ===== 광고판(공지 띠) : 문구와 링크만 바꾸면 됩니다. 숨기려면 hidden 을 붙이세요 ===== -->
 <aside class="notice" aria-label="공지">
@@ -59,6 +80,7 @@
           <a class="btn primary" href="#lectures">강의 살펴보기</a>
           <a class="btn" href="#apply">신청하기</a>
         </div>
+        <button class="replay" type="button" data-intro-replay hidden>첫 화면 영상 다시 보기</button>
       </div>
       <div class="tent-panel" role="img" aria-label="빛줄기가 퍼지는 장막과 금빛 입구, 아사프워십랩 로고 심볼">
         <svg aria-hidden="true"><use href="#awl-mark"/></svg>
@@ -312,6 +334,34 @@
   </div>
 </section>
 
+<!-- ===== 장면 2 : 히스기야 수로 (스크롤을 내리면 영상처럼 진행, cinema.js 가 그립니다)
+     글을 고치려면 아래 <li> 안의 문장만 바꾸세요. data-a / data-b 는 글이 나타나고 사라지는 시점(0~1)입니다 ===== -->
+<section class="tn" id="tunnel" aria-labelledby="tunnel-title">
+  <div class="tn-stage">
+    <canvas role="img" aria-label="예루살렘 다윗성 아래, 기혼샘에서 실로암 못까지 S자로 이어지는 히스기야 수로를 두 무리의 석수가 양쪽에서 파 들어가 마침내 뚫리고 물이 흐르는 장면"></canvas>
+    <a class="tn-skip" href="#obed">이 장면 건너뛰기 ↓</a>
+    <p class="tn-count" aria-hidden="true">파 들어간 길 <b>0</b>m · <span class="rest">남은 거리 <span class="q">?</span></span></p>
+    <ol class="tn-caps">
+      <li class="tn-cap tn-title" data-a="0" data-b=".085">
+        <p class="eyebrow">오베드 이야기 · 히스기야의 수로</p>
+        <h2 id="tunnel-title">보이지 않는 곳에서 길을 낸 사람들</h2>
+        <p class="sub">천천히 스크롤을 내리며 따라가 보세요.</p>
+      </li>
+      <li class="tn-cap" data-a=".09" data-b=".165">기원전 8세기 말, 앗수르 군대가 예루살렘으로 다가오고 있었습니다. 성의 생명줄인 기혼샘은 성 밖 골짜기에 있었습니다.</li>
+      <li class="tn-cap" data-a=".17" data-b=".25">히스기야 왕은 기혼샘의 물을 바위 속 수로로 성 안 실로암 못까지 끌어들이기로 합니다.<cite>열왕기하 20:20 · 역대하 32:30</cite></li>
+      <li class="tn-cap" data-a=".255" data-b=".335">두 무리의 석수가 양쪽 끝에서 서로를 향해 바위를 깎아 들어갔습니다. 곧은 길이 아니라 S자로 굽이치는, 약 533m의 길이었습니다.</li>
+      <li class="tn-cap" data-a=".34" data-b=".425">파 들어간 길은 날마다 조금씩 늘어났지만, 남은 거리가 얼마인지는 아무도 몰랐습니다.</li>
+      <li class="tn-cap" data-a=".445" data-b=".51">성 위에서는 여느 날처럼 삶이 이어집니다. 그 발아래 깊은 바위 속에서 무슨 일이 일어나는지 아무도 보지 못합니다.</li>
+      <li class="tn-cap" data-a=".515" data-b=".58">석수들의 머리 위로 바위가 100규빗이었습니다.<cite>실로암 비문</cite></li>
+      <li class="tn-cap" data-a=".6" data-b=".67">등잔 하나의 불빛. 한 번, 또 한 번의 곡괭이질.</li>
+      <li class="tn-cap" data-a=".675" data-b=".775">언제 끝날지 모르는 일. 그러나 이 수로가 뚫려야 성 안의 사람들이 물을 마시고 살 수 있습니다.</li>
+      <li class="tn-cap" data-a=".78" data-b=".86">아직 3규빗이 남았을 때, 바위 너머에서 동료를 부르는 목소리가 들렸습니다.<cite>실로암 비문</cite></li>
+      <li class="tn-cap" data-a=".87" data-b=".94">뚫리던 날, 석수들은 서로를 향해 곡괭이를 마주 쳤고, 물이 샘에서 못까지 1,200규빗을 흘렀습니다.<cite>실로암 비문</cite></li>
+      <li class="tn-cap" data-a=".945" data-b="1">오베드는 이 석수들처럼, 보이지 않는 자리에서 서로의 소리를 들으며 함께 길을 내는 예배자들입니다.<br><a class="btn primary go" href="#obed">오베드 알아보기 ↓</a></li>
+    </ol>
+  </div>
+</section>
+
 <section class="band" id="obed" aria-labelledby="obed-title">
   <div class="wrap">
     <div class="sec-head">
@@ -546,5 +596,6 @@ var FORMS = {
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
+<script src="cinema.js" defer></script>
 </body>
 </html>
