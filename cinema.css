@@ -1,0 +1,53 @@
+/* 아사프워십랩 홈페이지 : 시네마틱 장면 (첫 화면 인트로 + 히스기야 수로 스크롤 장면) */
+
+/* ===== 장면 1 : 첫 화면 인트로 ===== */
+html.intro-on, html.intro-on body { overflow: hidden; }
+.intro { position: fixed; inset: 0; z-index: 1000; background: #000; transition: opacity .9s ease; }
+.intro.out { opacity: 0; pointer-events: none; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro-words { position: absolute; left: 0; right: 0; top: 62%; padding: 0 16px; text-align: center; color: #EDECE8; pointer-events: none; }
+.intro-words p { opacity: 0; will-change: opacity, transform; }
+.iw-en { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(30px, 6vw, 58px); letter-spacing: -0.01em; line-height: 1.1; }
+.iw-ko { margin-top: 10px; font-weight: 500; font-size: clamp(15px, 2.2vw, 21px); letter-spacing: .32em; color: #CFCDC8; }
+.iw-slogan { margin-top: 26px; font-weight: 700; font-size: clamp(20px, 3.4vw, 32px); letter-spacing: .06em; color: #F2C85B; }
+.intro-skip { position: absolute; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); background: rgba(255,255,255,.07); color: #D8D6D0; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 8px 18px; font: 500 14px/1.4 var(--body); cursor: pointer; }
+.intro-skip:hover { background: rgba(255,255,255,.16); }
+.intro-skip:focus-visible { outline: 2px solid #F2C85B; outline-offset: 3px; }
+
+.replay { margin-top: 18px; background: none; border: 0; padding: 4px 0; color: var(--muted); font: 500 14px/1.4 var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.replay:hover { color: var(--fg); }
+
+/* ===== 장면 2 : 히스기야 수로 (스크롤로 진행) ===== */
+.tn { position: relative; background: #070605; color: #EDECE8; border-top: 1px solid var(--line); }
+.tn canvas { display: none; }
+.tn-skip, .tn-count { display: none; }
+
+/* 기본 모습(움직임 줄이기 설정, 또는 자바스크립트가 꺼진 경우): 그림 한 장 + 글 목록 */
+.tn-caps { list-style: none; margin: 0 auto; padding: 56px 16px 72px; max-width: 760px; display: grid; gap: 18px; font-size: 17px; line-height: 1.8; }
+.tn-cap cite { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: #B7A98A; }
+.tn-cap .eyebrow { color: #E9B949; }
+.tn-title h2 { font-size: clamp(28px, 4.6vw, 46px); font-weight: 700; letter-spacing: -0.02em; margin-top: 10px; }
+.tn-title .sub { margin-top: 10px; color: #B9B6AE; font-size: 16px; }
+.tn-cap .go { display: inline-flex; margin-top: 16px; pointer-events: auto; background: #E9B949; border-color: #E9B949; color: #151618; text-shadow: none; }
+.tn.static canvas { display: block; width: 100%; height: 70vh; max-height: 720px; }
+
+/* 영상처럼 움직이는 모습 */
+.tn.live { height: calc(var(--tn-len, 8.5) * 100vh); height: calc(var(--tn-len, 8.5) * 100svh); }
+.tn.live .tn-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.tn.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.tn.live .tn-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 34%, rgba(0,0,0,0) 52%); }
+.tn.live .tn-caps { position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; max-width: none; display: block; pointer-events: none; }
+.tn.live .tn-cap { position: absolute; left: max(28px, 5vw); top: 50%; width: min(34vw, 30em); opacity: 0; transform: translateY(calc(-50% + var(--dy, 0px))); font-size: clamp(17px, 1.6vw, 22px); line-height: 1.75; text-shadow: 0 1px 12px rgba(0,0,0,.8); will-change: opacity, transform; }
+.tn.live .tn-title { width: min(40vw, 34em); }
+.tn.live .tn-skip { display: block; position: absolute; z-index: 3; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); color: #D8D6D0; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 7px 16px; font-size: 14px; text-decoration: none; }
+.tn.live .tn-skip:hover { background: rgba(255,255,255,.12); }
+.tn.live .tn-count { display: block; position: absolute; z-index: 2; left: max(28px, 5vw); top: max(18px, env(safe-area-inset-top, 0px)); opacity: 0; font-size: 15px; color: #E8D9B5; font-variant-numeric: tabular-nums; letter-spacing: .02em; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+.tn-count b { color: #F2C85B; font-size: 22px; font-weight: 700; }
+.tn-count .q { color: #F2C85B; font-weight: 700; }
+
+/* 휴대폰처럼 세로로 긴 화면: 글은 아래쪽에 */
+@media (max-aspect-ratio: 21/20) {
+  .tn.live .tn-stage::after { background: linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 26%, rgba(0,0,0,0) 46%); }
+  .tn.live .tn-cap, .tn.live .tn-title { left: 20px; right: 20px; width: auto; top: auto; bottom: max(30px, calc(env(safe-area-inset-bottom, 0px) + 22px)); transform: translateY(var(--dy, 0px)); font-size: 17px; }
+  .tn.live .tn-count { left: 20px; }
+}
