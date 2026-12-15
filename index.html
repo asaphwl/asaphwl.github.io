@@ -361,10 +361,10 @@
         <h3>신청서 바로가기</h3>
         <a class="btn primary wide" href="#apply" data-form="lecture">강의 · 특강 · 컨설팅 신청</a>
         <a class="btn wide" href="#apply" data-form="obed">오베드 참여 신청</a>
-        <p class="form-wait" id="form-wait" hidden>온라인 신청서를 준비하고 있습니다. 그동안은 아래 전화나 인스타그램 메시지로 문의해 주세요.</p>
+        <p class="form-wait" id="form-wait" hidden>온라인 신청서를 준비하고 있습니다. 그동안은 인스타그램 메시지(DM)로 문의해 주세요.</p>
         <div class="contact">
           <h3>문의</h3>
-          <div class="contact-row"><b>전화</b><a href="tel:010-4644-0583">010-4644-0583</a></div>
+          <div class="contact-row" data-litly-row hidden><b>리틀리</b><a href="#" data-litly>아사프워십랩 링크 모음</a></div>
           <div class="contact-row"><b>인스타</b><a href="https://www.instagram.com/asaph_worship_lab/">@asaph_worship_lab</a> <span>DM</span></div>
           <div class="contact-row"><b>이메일</b><span class="placeholder">준비 중</span></div>
         </div>
@@ -470,7 +470,7 @@
       <div><strong>예배팀 클래스</strong><span>예배팀이 바로 쓰는 실전 팁</span></div>
       <div><strong>현장 소식</strong><span>강의와 세미나, 팟캐스트 이야기</span></div>
     </div>
-    <p class="handle"><a class="btn primary" href="https://www.instagram.com/asaph_worship_lab/">@asaph_worship_lab 팔로우</a></p>
+    <p class="handle cta"><a class="btn primary" href="https://www.instagram.com/asaph_worship_lab/">@asaph_worship_lab 팔로우</a><a class="btn" href="#" data-litly data-litly-row hidden>리틀리 바로가기</a></p>
   </div>
 </section>
 
@@ -487,7 +487,11 @@
 </dialog>
 
 <script>
-/* ===== 신청서(구글폼) 주소 : 구글폼을 만든 뒤 '보내기 → 링크' 주소를 따옴표 안에 붙여 넣으세요 ===== */
+/* ===== 리틀리 주소 : 리틀리 페이지 주소를 따옴표 안에 붙여 넣으세요 (예: 'https://litt.ly/asaphworshiplab') =====
+   신청서 주소가 따로 없으면 신청 버튼은 모두 이 리틀리 페이지로 연결됩니다. */
+var LITLY = '';
+
+/* ===== 신청서(구글폼) 주소 : 따로 연결하고 싶을 때만 넣으세요. 비워 두면 리틀리로 연결됩니다 ===== */
 var FORMS = {
   lecture: '',  // 강의 · 특강 · 컨설팅 신청서
   obed: '',     // 오베드 참여 신청서
@@ -510,7 +514,7 @@ var FORMS = {
 
   var anyMissing = false;
   document.querySelectorAll('[data-form]').forEach(function (a) {
-    var url = FORMS[a.getAttribute('data-form')];
+    var url = FORMS[a.getAttribute('data-form')] || LITLY;
     if (url) {
       a.href = url;
       a.target = '_blank';
@@ -521,6 +525,10 @@ var FORMS = {
     }
   });
   if (anyMissing) document.getElementById('form-wait').hidden = false;
+  if (LITLY) {
+    document.querySelectorAll('[data-litly]').forEach(function (a) { a.href = LITLY; a.target = '_blank'; a.rel = 'noopener'; });
+    document.querySelectorAll('[data-litly-row]').forEach(function (r) { r.hidden = false; });
+  }
 
   var dlg = document.getElementById('viewer');
   var dimg = document.getElementById('viewer-img');
