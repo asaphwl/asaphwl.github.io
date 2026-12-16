@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fraunces:ital,wght@1,600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="cinema.css?v=20261216c">
 </head>
 <body>
 <style>.poster img,.news-feature img{background:#ccc;min-height:120px}</style>
@@ -37,11 +37,13 @@
     <p class="iw-slogan">임재에서 세상으로</p>
   </div>
   <button class="intro-skip" type="button">건너뛰기</button>
+  <p class="tn-hint intro-hint" aria-hidden="true"><span class="hint-down">아래로 내려 보세요</span><span class="hint-up">위로 밀어 보세요</span><svg class="hint-arrow" viewBox="0 0 24 24" width="22" height="22"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   <label class="hide-week intro-hide"><input type="checkbox" data-hide-week> 일주일 동안 다시 보지 않기</label>
 </div>
 <script>
 (function () {
   var d = document, el = d.getElementById('intro'), rm = false, seen = false;
+  try { if (matchMedia('(hover: none) and (pointer: coarse)').matches) d.documentElement.classList.add('awl-touch'); } catch (e) {}
   var week = false;
   try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; seen = !!sessionStorage.getItem('awl-intro'); week = +localStorage.getItem('awl-hide-until') > Date.now(); } catch (e) {}
   if (week) { d.documentElement.classList.add('awl-week'); return; }
@@ -69,6 +71,7 @@
       <li class="tn-cap tn-hook tn-chap" data-p="1" data-a=".074" data-b=".138">
         <p class="ch-en">Chapter 1</p>
         <p class="ch-ko">히스기야의 수로</p>
+        <img class="ch-logo" src="images/logo-header-dark.svg" alt="아사프워십랩 Asaph Worship Lab" width="1001" height="182">
       </li>
       <li class="tn-cap tn-title" data-a="0" data-b=".085">
         <p class="eyebrow">히스기야의 수로 · 역대하 32:30</p>
@@ -667,6 +670,6 @@ var FORMS = {
   document.querySelectorAll('.hide-week').forEach(function (l) { l.addEventListener('click', function (e) { e.stopPropagation(); }); });
 })();
 </script>
-<script src="cinema.js" defer></script>
+<script src="cinema.js?v=20261216c" defer></script>
 </body>
 </html>

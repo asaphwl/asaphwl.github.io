@@ -666,7 +666,7 @@
     var hintOn = false;
     function initLive() {
       sec.classList.add('live');
-      try { if (matchMedia('(hover: none) and (pointer: coarse)').matches) sec.classList.add('touch'); } catch (e) {}
+      try { if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.documentElement.classList.add('awl-touch'); } catch (e) {}
       if (sec.querySelector('.tn-hint')) { hintOn = true; sec.classList.add('hint-on'); }
       layout();
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }, { rootMargin: '100px 0px' }).observe(sec);
