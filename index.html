@@ -169,11 +169,6 @@
 
     <h3 class="sub-title">발자취</h3>
     <p class="sub-lead">예배찬양연구소 시절부터 예배 인도자와 신학생, 교회 리더를 위한 아카데미와 세미나, 실무 강좌를 기획하고 열어 왔습니다. 포스터를 누르면 크게 볼 수 있습니다.</p>
-    <p class="eyebrow group-label">외부 초청 강연</p>
-    <ul class="past">
-      <li><button class="poster" type="button" data-full="images/events/2026-10.jpg" aria-label="패션 워십 컨퍼런스 2026 포스터 크게 보기"><img src="images/events/2026-10.jpg" alt="패션 워십 컨퍼런스 2026 포스터" loading="lazy"></button><time>2026. 10. 3, 5</time><strong>Passion Worship Conference 2026 수원, 군산</strong><span>워십 Ted 강사 · 수원 시은소교회, 군산 남군산교회 · 주최 글로벌워십미니스트리</span></li>
-      <li><button class="poster" type="button" data-full="images/events/2025-05c.jpg" aria-label="성결대학교 실용음악과 오픈워십 해피 포스터 크게 보기"><img src="images/events/2025-05c.jpg" alt="성결대학교 실용음악과 오픈워십 해피 포스터" loading="lazy"></button><time>2025. 5. 29</time><strong>성결대학교 실용음악과 오픈워십 「해피」</strong><span>설교 · 성결대학교 기념관 오딧세이홀</span></li>
-    </ul>
     <p class="eyebrow group-label">예배찬양아카데미</p>
     <ul class="past">
       <li><button class="poster" type="button" data-full="images/events/2025-05b.jpg" aria-label="예배를 디자인하라 포스터 크게 보기"><img src="images/events/2025-05b.jpg" alt="예배를 디자인하라 포스터" loading="lazy"></button><time>2025. 5. 27</time><strong>예배를 디자인하라</strong><span>김혜세 목사(센터워십 대표) · 예배찬양아카데미 7회</span></li>
@@ -192,6 +187,11 @@
       <li><button class="poster" type="button" data-full="images/events/2023-03.jpg" aria-label="슬기로운 교회 사역 현장 실무를 위한 종합 실천 교양 포스터 크게 보기"><img src="images/events/2023-03.jpg" alt="슬기로운 교회 사역 현장 실무를 위한 종합 실천 교양 포스터" loading="lazy"></button><time>2023. 3. 30 – 6. 1</time><strong>슬기로운 시즌2: 교회 사역 현장 실무</strong><span>현장 사역자 10인의 실무 강좌 · 기획과 O.T 이재민</span></li>
       <li><button class="poster" type="button" data-full="images/events/2023-01b.jpg" aria-label="성결 미래교회 세미나 포스터 크게 보기"><img src="images/events/2023-01b.jpg" alt="성결 미래교회 세미나 포스터" loading="lazy"></button><time>2023. 1. 16 – 17</time><strong>성결 미래교회 세미나</strong><span>코로나 이후 예배와 교회를 다룬 이틀간의 강연과 토의 · 성결대 신학과</span></li>
       <li><button class="poster" type="button" data-full="images/events/2022-09.jpg" aria-label="슬기로운 대학생활을 위한 커리어 가이드 포스터 크게 보기"><img src="images/events/2022-09.jpg" alt="슬기로운 대학생활을 위한 커리어 가이드 포스터" loading="lazy"></button><time>2022. 9 – 10</time><strong>슬기로운 대학생활을 위한 커리어 가이드</strong><span>4회 강좌 · 커리어 로드맵, 미래 직업 리포트 강의(이재민)</span></li>
+    </ul>
+    <p class="eyebrow group-label">외부 초청 강연</p>
+    <ul class="past">
+      <li><button class="poster" type="button" data-full="images/events/2026-10.jpg" aria-label="패션 워십 컨퍼런스 2026 포스터 크게 보기"><img src="images/events/2026-10.jpg" alt="패션 워십 컨퍼런스 2026 포스터" loading="lazy"></button><time>2026. 10. 3, 5</time><strong>Passion Worship Conference 2026 수원, 군산</strong><span>워십 Ted 강사 · 수원 시은소교회, 군산 남군산교회 · 주최 글로벌워십미니스트리</span></li>
+      <li><button class="poster" type="button" data-full="images/events/2025-05c.jpg" aria-label="성결대학교 실용음악과 오픈워십 해피 포스터 크게 보기"><img src="images/events/2025-05c.jpg" alt="성결대학교 실용음악과 오픈워십 해피 포스터" loading="lazy"></button><time>2025. 5. 29</time><strong>성결대학교 실용음악과 오픈워십 「해피」</strong><span>설교 · 성결대학교 기념관 오딧세이홀</span></li>
     </ul>
     <ol class="history" aria-label="아사프워십랩 연혁">
       <li><time datetime="2021-03">2021. 03</time><div><strong>예배찬양연구소 설립</strong><span>1인 연구소로 시작해 예배와 찬양을 연구하고 가르쳤습니다.</span></div></li>
@@ -611,6 +611,20 @@ var FORMS = {
 
   var dlg = document.getElementById('viewer');
   var dimg = document.getElementById('viewer-img');
+  // 포스터 이미지가 images/events/ 대신 저장소 맨 위에 올라가 있어도 보이게 합니다.
+  document.querySelectorAll('.poster img').forEach(function (img) {
+    function fallback() {
+      var src = img.getAttribute('src') || '';
+      if (img.dataset.tried || src.indexOf('images/events/') !== 0) return;
+      img.dataset.tried = '1';
+      var alt = src.replace('images/events/', '');
+      img.src = alt;
+      var btn = img.closest('.poster');
+      if (btn) btn.setAttribute('data-full', alt);
+    }
+    img.addEventListener('error', fallback);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fallback();
+  });
   document.querySelectorAll('.poster').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var src = btn.getAttribute('data-full');
