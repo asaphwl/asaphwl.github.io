@@ -65,6 +65,18 @@ html.intro-on, html.intro-on body { overflow: hidden; }
   .tn.live .tn-cap.tn-final { left: 0; right: 0; top: 0; bottom: 0; transform: none; font-size: inherit; }
 }
 
+/* ===== Chapter 1 오프닝 : 석공 장면 위의 글 ===== */
+.tn-hook { text-align: center; }
+.hk-y { color: #F2C85B; font-weight: 700; font-size: clamp(16px, 1.6vw, 20px); letter-spacing: .12em; }
+.hk-l { margin-top: 10px; font-weight: 700; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.45; color: #EDECE8; letter-spacing: -0.01em; }
+.ch-en { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(38px, 5vw, 62px); color: #F2C85B; line-height: 1.1; }
+.ch-en::after { content: ""; display: block; width: 160px; height: 1px; margin: 14px auto 0; background: rgba(242,200,91,.75); }
+.ch-ko { margin-top: 14px; font-weight: 700; font-size: clamp(15px, 1.5vw, 18px); letter-spacing: .32em; color: #F4F0E6; }
+.tn.live .tn-cap.tn-hook { left: 0; right: 0; width: auto; top: 22%; bottom: auto; padding: 0 20px; transform: translateY(var(--dy, 0px)); text-shadow: 0 2px 14px rgba(0,0,0,.95); }
+@media (max-aspect-ratio: 21/20) {
+  .tn.live .tn-cap.tn-hook { left: 0; right: 0; top: 20%; bottom: auto; transform: translateY(var(--dy, 0px)); }
+}
+
 /* ===== 일주일 동안 다시 보지 않기 ===== */
 html.awl-week .tn { display: none; }
 .hide-week { display: inline-flex; align-items: center; gap: 7px; color: #CFCDC8; font: 500 13px/1.4 var(--body, sans-serif); cursor: pointer; user-select: none; }
