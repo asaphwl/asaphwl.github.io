@@ -649,6 +649,8 @@
     function measure() {
       var r = sec.getBoundingClientRect(), tot = r.height - stage.offsetHeight;
       target = tot > 0 ? clamp(-r.top / tot, 0, 1) : 0;
+      // 첫 장면 안내: 조금이라도 내려가면 사라지고, 다시 나오지 않습니다
+      if (hintOn && target > .004) { hintOn = false; sec.classList.remove('hint-on'); sec.classList.add('hint-gone'); }
     }
     function loop(now) {
       if (!visible) { looping = false; return; }
@@ -661,8 +663,11 @@
     }
     function start() { if (!looping) { looping = true; lastT = 0; raf(loop); } }
 
+    var hintOn = false;
     function initLive() {
       sec.classList.add('live');
+      try { if (matchMedia('(hover: none) and (pointer: coarse)').matches) sec.classList.add('touch'); } catch (e) {}
+      if (sec.querySelector('.tn-hint')) { hintOn = true; sec.classList.add('hint-on'); }
       layout();
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }, { rootMargin: '100px 0px' }).observe(sec);
       var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(layout, 120); });
