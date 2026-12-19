@@ -19,7 +19,7 @@
 <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fraunces:ital,wght@1,600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261219a">
+<link rel="stylesheet" href="style.css?v=20261219b">
 <link rel="stylesheet" href="cinema.css?v=20261219a">
 </head>
 <body>
@@ -105,10 +105,20 @@
 <aside class="notice" id="home" aria-label="공지">
   <div class="wrap notice-in">
     <span class="notice-tag">모집</span>
-    <p>예배 커뮤니티 「오베드」 멤버를 모집합니다. 오픈카톡방에서 예배 이야기와 자료를 나누고, 월 1회 줌 예배학 세미나로 함께 배웁니다. 멘토 이재민·최현구 박사, 참가비 없음.</p>
+    <p class="notice-long">예배 커뮤니티 「오베드」 멤버를 모집합니다. 오픈카톡방 나눔과 월 1회 줌 예배학 세미나, 멘토 이재민·최현구 박사, 참가비 없음.</p>
+    <p class="notice-short">「오베드」 멤버 모집 중</p>
     <a href="#news">모집 안내 보기</a>
+    <button class="notice-x" type="button" aria-label="공지 닫기">×</button>
   </div>
 </aside>
+<script>
+/* 공지 닫기 : × 를 누르면 이 창에서는 다시 보이지 않습니다 (휴대폰에서는 공지가 한 줄로 줄어듭니다) */
+(function () {
+  var n = document.getElementById('home'), x = n && n.querySelector('.notice-x');
+  try { if (sessionStorage.getItem('awl-notice-off')) n.classList.add('closed'); } catch (e) {}
+  if (x) x.addEventListener('click', function () { n.classList.add('closed'); try { sessionStorage.setItem('awl-notice-off', '1'); } catch (e) {} });
+})();
+</script>
 
 <!-- ===== 메뉴 머리글 : 내려도 화면 위에 고정됩니다 ===== -->
 <header class="top-bar" id="topbar">
@@ -693,7 +703,11 @@ var FORMS = {
   var bar = document.getElementById('topbar'); if (!bar) return;
   function size() { document.documentElement.style.setProperty('--hdr', (bar.offsetHeight + 8) + 'px'); }
   function stuck() { bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0 && window.scrollY > 0); }
-  size(); stuck();
+  var nav = bar.querySelector('.nav');
+  function more() { if (nav) nav.classList.toggle('more', nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4); }
+  if (nav) nav.addEventListener('scroll', more, { passive: true });
+  window.addEventListener('resize', more);
+  size(); stuck(); more();
   window.addEventListener('resize', size);
   window.addEventListener('scroll', stuck, { passive: true });
   if (window.ResizeObserver) new ResizeObserver(size).observe(bar);
