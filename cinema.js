@@ -229,7 +229,7 @@
     ['wheel', 'touchmove', 'keydown'].forEach(function (n) { window.addEventListener(n, onInput, { passive: true }); });
     window.addEventListener('resize', function () { if (playing) layout(); });
 
-    return { play: play, still: function (t) { el.hidden = false; layout(); draw(t); } };
+    return { play: play, close: finish, still: function (t) { el.hidden = false; layout(); draw(t); } };
   }
 
   /* =====================================================================
