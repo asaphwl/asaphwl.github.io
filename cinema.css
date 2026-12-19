@@ -14,8 +14,9 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .intro-skip:hover { background: rgba(255,255,255,.16); }
 .intro-skip:focus-visible { outline: 2px solid #F2C85B; outline-offset: 3px; }
 
-.replay { margin-top: 18px; background: none; border: 0; padding: 4px 0; color: var(--muted); font: 500 14px/1.4 var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.replay:hover { color: var(--fg); }
+.replay { margin-top: 14px; display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 2px 0; color: var(--muted); opacity: .75; font: 500 12px/1.4 var(--body); cursor: pointer; }
+.replay::before { content: '▶'; font-size: 8px; }
+.replay:hover { color: var(--fg); opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ===== 장면 2 : 히스기야 수로 (스크롤로 진행) ===== */
 .tn { position: relative; background: #070605; color: #EDECE8; border-top: 1px solid var(--line); }

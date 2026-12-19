@@ -19,8 +19,8 @@
 <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fraunces:ital,wght@1,600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="cinema.css?v=20261216c">
+<link rel="stylesheet" href="style.css?v=20261219b">
+<link rel="stylesheet" href="cinema.css?v=20261219a">
 </head>
 <body>
 <style>.poster img,.news-feature img{background:#ccc;min-height:120px}</style>
@@ -104,14 +104,25 @@
 <!-- ===== 광고판(공지 띠) : 문구와 링크만 바꾸면 됩니다. 숨기려면 hidden 을 붙이세요 ===== -->
 <aside class="notice" id="home" aria-label="공지">
   <div class="wrap notice-in">
-    <span class="notice-tag">공지</span>
-    <p>아사프워십랩 첫 예배세미나 「From Presence to Mission」을 마쳤습니다. 다음 강의와 세미나 소식은 인스타그램에서 가장 먼저 알려 드립니다.</p>
-    <a href="#news">행사 소식 보기</a>
+    <span class="notice-tag">모집</span>
+    <p class="notice-long">예배 커뮤니티 「오베드」 멤버를 모집합니다. 오픈카톡방 나눔과 월 1회 줌 예배학 세미나, 멘토 이재민·최현구 박사, 참가비 없음.</p>
+    <p class="notice-short">「오베드」 멤버 모집 중</p>
+    <a href="#news">모집 안내 보기</a>
+    <button class="notice-x" type="button" aria-label="공지 닫기">×</button>
   </div>
 </aside>
+<script>
+/* 공지 닫기 : × 를 누르면 이 창에서는 다시 보이지 않습니다 (휴대폰에서는 공지가 한 줄로 줄어듭니다) */
+(function () {
+  var n = document.getElementById('home'), x = n && n.querySelector('.notice-x');
+  try { if (sessionStorage.getItem('awl-notice-off')) n.classList.add('closed'); } catch (e) {}
+  if (x) x.addEventListener('click', function () { n.classList.add('closed'); try { sessionStorage.setItem('awl-notice-off', '1'); } catch (e) {} });
+})();
+</script>
 
-<div class="wrap">
-  <header class="top">
+<!-- ===== 메뉴 머리글 : 내려도 화면 위에 고정됩니다 ===== -->
+<header class="top-bar" id="topbar">
+  <div class="wrap top">
     <a class="brand" href="#top" aria-label="아사프워십랩 처음으로">
       <picture><source srcset="images/logo-header-dark.svg" media="(prefers-color-scheme: dark)"><img src="images/logo-header.svg" alt="Asaph Worship Lab" width="1001" height="182"></picture>
     </a>
@@ -124,7 +135,10 @@
       <a href="#apply">신청</a>
       <a href="#people">대표 소개</a>
     </nav>
-  </header>
+  </div>
+</header>
+
+<div class="wrap">
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
@@ -156,19 +170,20 @@
     </div>
 
     <article class="news-feature">
-      <button class="poster" type="button" data-full="images/events/2026-12.jpg" aria-label="예배세미나 포스터 크게 보기"><img src="images/events/2026-12.jpg" alt="아사프워십랩 예배세미나 From Presence to Mission 포스터" loading="lazy"></button>
+      <button class="poster" type="button" data-full="images/events/2026-12-obed.jpg" aria-label="오베드 커뮤니티 모집 안내 크게 보기"><img src="images/events/2026-12-obed.jpg" alt="아사프워십랩 커뮤니티 오베드 모집 안내. 예배를 깊이 알고 함께 성장하고 싶은 분을 초대합니다. 오픈카톡방, 월 1회 줌 세미나, 멘토 이재민 박사·최현구 박사, 참가비 없음" loading="lazy"></button>
       <div class="news-body">
-        <span class="tag">지난 행사 · 2026. 12. 14</span>
-        <p class="news-kind">아사프워십랩 예배세미나 · 예배찬양아카데미 8회</p>
-        <h3>From Presence to Mission</h3>
-        <p class="news-sub">하나님이 임재하시는 예배, 예배와 선교</p>
-        <p>아사프워십랩 이름으로 연 첫 예배세미나이자 여덟 번째 예배찬양아카데미입니다. 임재의 예배를 사모하고, 예배에서 선교로 전환되는 이야기를 함께 나누었습니다.</p>
+        <span class="tag">모집 중</span>
+        <p class="news-kind">아사프워십랩 커뮤니티</p>
+        <h3>오베드 Obed</h3>
+        <p class="news-sub">예배를 깊이 알고 함께 성장하고 싶은 분을 초대합니다</p>
+        <p>예배를 알고 배워 하나님과 더욱 친밀해지기 원하는 모든 분과 함께합니다. 오픈카톡방에서 예배 이야기와 자료를 나누고, 한 달에 한 번 줌에서 예배학을 함께 배우고 성장합니다.</p>
         <dl>
-          <dt>강사</dt><dd>이건 간사 (예수전도단 화요모임 찬양인도 · 파주주사랑교회 찬양사)</dd>
-          <dt>일시</dt><dd>2026년 12월 14일(월) 13:00–14:00</dd>
-          <dt>장소</dt><dd>성결대학교 재림관 507호</dd>
-          <dt>함께</dt><dd>M.Div. 실천신학세미나 수업 연계</dd>
+          <dt>대상</dt><dd>예배를 알고 배워 하나님과 더욱 친밀해지기 원하는 모든 분</dd>
+          <dt>모임</dt><dd>오픈카톡방(예배 이야기와 자료 나눔) · 월 1회 줌 세미나(함께 배우는 예배학)</dd>
+          <dt>멘토</dt><dd>이재민 박사(성결대학교 신학과 겸임교수) · 최현구 박사(협성대학교 신학과 겸임교수)</dd>
+          <dt>참가비</dt><dd>없음</dd>
         </dl>
+        <p class="cta news-cta"><a class="btn primary" href="#apply" data-form="obed">오베드 참여하기</a><a class="btn" href="#obed">오베드 더 알아보기</a></p>
       </div>
     </article>
 
@@ -176,6 +191,7 @@
     <p class="sub-lead">예배찬양연구소 시절부터 예배 인도자와 신학생, 교회 리더를 위한 아카데미와 세미나, 실무 강좌를 기획하고 열어 왔습니다. 포스터를 누르면 크게 볼 수 있습니다.</p>
     <p class="eyebrow group-label">예배찬양아카데미</p>
     <ul class="past">
+      <li><button class="poster" type="button" data-full="images/events/2026-12.jpg" aria-label="예배세미나 From Presence to Mission 포스터 크게 보기"><img src="images/events/2026-12.jpg" alt="아사프워십랩 예배세미나 From Presence to Mission 포스터" loading="lazy"></button><time>2026. 12. 14</time><strong>From Presence to Mission</strong><span>이건 간사 · 아사프워십랩 예배세미나 · 예배찬양아카데미 8회</span></li>
       <li><button class="poster" type="button" data-full="images/events/2025-05b.jpg" aria-label="예배를 디자인하라 포스터 크게 보기"><img src="images/events/2025-05b.jpg" alt="예배를 디자인하라 포스터" loading="lazy"></button><time>2025. 5. 27</time><strong>예배를 디자인하라</strong><span>김혜세 목사(센터워십 대표) · 예배찬양아카데미 7회</span></li>
       <li><button class="poster" type="button" data-full="images/events/2025-05a.jpg" aria-label="아이자야와 함께하는 예배세미나 포스터 크게 보기"><img src="images/events/2025-05a.jpg" alt="아이자야와 함께하는 예배세미나 포스터" loading="lazy"></button><time>2025. 5. 13</time><strong>예배자들이여, 함께 예배하며 하나님 나라를 꿈꾸자</strong><span>조성민 대표(아이자야씩스티원) · 예배찬양아카데미 6회</span></li>
       <li><button class="poster" type="button" data-full="images/events/2023-01a.jpg" aria-label="찬양팀 클리닉 포스터 크게 보기"><img src="images/events/2023-01a.jpg" alt="찬양팀 클리닉 포스터" loading="lazy"></button><time>2023. 1. 16</time><strong>예배인도자와 싱어, 찬양팀을 위한 클리닉 &amp; QnA</strong><span>김윤진 간사, 우미쉘 전도사 · 예배찬양아카데미 5회</span></li>
@@ -665,11 +681,38 @@ var FORMS = {
     b.addEventListener('change', function () {
       try { if (b.checked) localStorage.setItem(KEY, String(Date.now() + 7 * 24 * 3600 * 1000)); else localStorage.removeItem(KEY); } catch (e) {}
       boxes.forEach(function (o) { o.checked = b.checked; });
+      if (b.checked) closeNow(b);
     });
   });
   document.querySelectorAll('.hide-week').forEach(function (l) { l.addEventListener('click', function (e) { e.stopPropagation(); }); });
+  // 체크하는 즉시 애니메이션을 닫고 홈 화면으로 갑니다
+  function closeNow(b) {
+    var de = document.documentElement, inIntro = !!b.closest('#intro');
+    if (inIntro && window.AWLIntro && window.AWLIntro.close) window.AWLIntro.close();
+    setTimeout(function () {
+      de.classList.add('awl-week');
+      var home = document.getElementById('home');
+      if (!inIntro && home) window.scrollTo(0, home.getBoundingClientRect().top + window.scrollY);
+    }, inIntro ? 950 : 0);
+  }
 })();
 </script>
-<script src="cinema.js?v=20261216c" defer></script>
+<script>
+/* ===== 메뉴 머리글 고정 : 메뉴를 눌러 이동할 때 제목이 머리글에 가리지 않도록 높이를 맞추고, 내려가면 아래 선을 보여 줍니다 ===== */
+(function () {
+  var bar = document.getElementById('topbar'); if (!bar) return;
+  function size() { document.documentElement.style.setProperty('--hdr', (bar.offsetHeight + 8) + 'px'); }
+  function stuck() { bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0 && window.scrollY > 0); }
+  var nav = bar.querySelector('.nav');
+  function more() { if (nav) nav.classList.toggle('more', nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4); }
+  if (nav) nav.addEventListener('scroll', more, { passive: true });
+  window.addEventListener('resize', more);
+  size(); stuck(); more();
+  window.addEventListener('resize', size);
+  window.addEventListener('scroll', stuck, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(size).observe(bar);
+})();
+</script>
+<script src="cinema.js?v=20261219a" defer></script>
 </body>
 </html>
