@@ -265,3 +265,4 @@ footer { border-top: 1px solid var(--line); padding-block: 36px 48px; color: var
 .bio-ig { color: var(--muted); font-size: 15px; } .bio-ig a { font-weight: 500; color: var(--fg); }
 .story.bloom { margin-top: 48px; display: grid; gap: 12px; max-width: none; border-left: 3px solid var(--gold); }
 .news-cta { margin-top: 18px; }
+.talk-more { margin-top: 20px; }
